@@ -1,8 +1,15 @@
-# Real-Time Multisensor Room Monitoring System (FreeRTOS & ESP-IDF)
+<div align="center">
 
-[![Build & Verification Status](https://img.shields.io/badge/PlatformIO-ESP--IDF-blue.svg)](https://platformio.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+# Real-Time Multisensor Room Monitoring System
+### FreeRTOS & ESP-IDF on ESP32
+
+[![PlatformIO](https://img.shields.io/badge/PlatformIO-ESP--IDF%20v5.2.1-blue.svg)](https://platformio.org/)
 [![FreeRTOS](https://img.shields.io/badge/FreeRTOS-v10.4.3-orange.svg)](https://www.freertos.org/)
+[![Unit Tests](https://img.shields.io/badge/Unit%20Tests-13%2F13%20Passing-brightgreen.svg)](#unit-testing)
+[![Static Analysis](https://img.shields.io/badge/Static%20Analysis-cppcheck-blueviolet.svg)](#static-code-analysis)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+</div>
 
 A robust, real-time embedded room-monitoring system designed for the ESP32 microcontroller using native **Espressif IoT Development Framework (ESP-IDF v5.2.1)** and **FreeRTOS** primitives. Built as part of Mindanao State University - Iligan Institute of Technology (MSU-IIT) BCA152 Microcontrollers Laboratory Activity No. 1.
 
@@ -13,6 +20,25 @@ A robust, real-time embedded room-monitoring system designed for the ESP32 micro
 The **Real-Time Multisensor Room Monitoring System** acquires environmental data (temperature, humidity, ambient light, motion) from multiple sensors in real time and presents interactive feedback via an SSD1306 OLED display, audible alarm buzzer, and serial diagnostic streams. The system features a centralized **ACTIVE / INACTIVE** power management state machine that automatically powers down the display after 15 seconds of inactivity and instantly reactivates upon motion detection.
 
 All application logic is implemented without Arduino abstractions, relying strictly on native ESP-IDF drivers (`driver/gpio.h`, `driver/i2c.h`, `driver/adc.h`) and core FreeRTOS primitives (`xQueue`, `xSemaphore`, `xEventGroup`, `vTaskDelayUntil`).
+
+---
+
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Features](#features)
+- [Learning Objectives](#learning-objectives)
+- [System Architecture](#system-architecture)
+- [Hardware / Simulated Components](#hardware--simulated-components)
+- [Pin Configuration](#pin-configuration)
+- [Task Design & Inter-Task Communication](#task-design)
+- [State Machine](#state-machine)
+- [Repository Structure](#repository-structure)
+- [Getting Started](#getting-started)
+- [Unit Testing & Static Code Analysis](#unit-testing)
+- [Functional Verification & Demo Screenshots](#functional-verification)
+- [Engineering Decisions, Limitations & Future Work](#engineering-decisions)
+- [References and Acknowledgments](#references-and-acknowledgments)
 
 ---
 
@@ -233,12 +259,16 @@ bca152-freertos-multisensor-acompanado/
 │   ├── system_state.cpp
 │   └── rtos_objects.cpp
 ├── test/
+│   ├── mocks/                  # Native host mocks for ESP-IDF & FreeRTOS
 │   ├── test_alarm/
 │   │   └── test_alarm.cpp
 │   ├── test_navigation/
 │   │   └── test_navigation.cpp
 │   └── test_state_machine/
 │       └── test_state_machine.cpp
+├── images/
+│   ├── Unit Tests.PNG
+│   └── Static Code Analysis.PNG
 └── docs/
     ├── laboratory-report.md
     ├── wokwi_verification.md
@@ -259,12 +289,12 @@ bca152-freertos-multisensor-acompanado/
 
 ---
 
-## Building the Project
+## Building & Flashing the Project
 
-Compile the firmware using PlatformIO CLI:
+Compile the firmware for the ESP32 target using PlatformIO CLI:
 
-```powershell
-pio run
+```cmd
+pio run -e esp32dev
 ```
 
 Expected Output:
@@ -272,6 +302,13 @@ Expected Output:
 BUILD SUCCESSFUL
 RAM:   3.6% (used 11840 bytes from 327680 bytes)
 Flash: 21.6% (used 226193 bytes from 1048576 bytes)
+```
+
+To flash the firmware to a physical ESP32 and open the serial monitor (115200 baud):
+
+```cmd
+pio run -e esp32dev -t upload
+pio device monitor -b 115200
 ```
 
 ---
@@ -390,8 +427,25 @@ The following screenshots were captured from the Wokwi simulation running the co
 
 ---
 
+## Troubleshooting
+
+- **`pio check -e esp32dev` fails with `as: unrecognized option '--dynconfig=xtensa_esp32.so'`:**
+  This occurs on Windows when another toolchain (e.g., MinGW, MSYS2, or Git) is ahead of the Xtensa toolchain in `PATH`. Either run `pio check` (which uses the default `native` environment) or prepend the Xtensa `bin` directory in your `cmd` session:
+  ```cmd
+  set PATH=C:\Users\User\.platformio\packages\toolchain-xtensa-esp-elf\bin;%PATH%
+  pio check -e esp32dev
+  ```
+
+---
+
 ## References and Acknowledgments
 
 - **Manual:** Mindanao State University - Iligan Institute of Technology, Dept. of Computer Applications, BCA152 Microcontrollers Activity No. 1, prepared by Asst. Prof. Paul Rodolf P. Castor, M.Sc.
 - **Framework:** Espressif Systems ESP-IDF v5.2.1 & FreeRTOS kernel documentation.
 - **Simulator:** Wokwi ESP32 Simulator.
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
