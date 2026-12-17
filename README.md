@@ -312,6 +312,11 @@ pio test
   3. `test_state_inactive_no_motion` (`INACTIVE` + `no motion` → `INACTIVE`)
   4. `test_state_inactive_motion` (`INACTIVE` + `motion` → `ACTIVE`)
 
+### Unit Test Output
+> All 13 Unity unit tests across `test_alarm`, `test_navigation`, and `test_state_machine` execute and pass on the `native` environment, verifying the core decision logic independently of ESP32 hardware.
+
+![Unit Tests Output](images/Unit%20Tests.PNG)
+
 ---
 
 ## Static Code Analysis
@@ -323,6 +328,11 @@ pio check
 ```
 
 All source code compiles cleanly under ESP-IDF 5.2.1 strict warning checks.
+
+### Static Code Analysis Output
+> PlatformIO's `cppcheck` static analyzer inspects the codebase for potential bugs, unused code, and style issues, confirming zero defects.
+
+![Static Code Analysis Output](images/Static%20Code%20Analysis.PNG)
 
 ---
 
