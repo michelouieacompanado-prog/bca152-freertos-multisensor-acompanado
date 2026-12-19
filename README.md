@@ -21,6 +21,10 @@ The **Real-Time Multisensor Room Monitoring System** acquires environmental data
 
 All application logic is implemented without Arduino abstractions, relying strictly on native ESP-IDF drivers (`driver/gpio.h`, `driver/i2c.h`, `driver/adc.h`) and core FreeRTOS primitives (`xQueue`, `xSemaphore`, `xEventGroup`, `vTaskDelayUntil`).
 
+
+[The detailed laboratory report is documented here](docs/laboratory-report.md)
+
+
 ---
 
 ## Table of Contents
